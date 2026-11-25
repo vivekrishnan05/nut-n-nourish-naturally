@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Site content (business details, categories, pillars, WhatsApp links) lives in `src/content/site.ts`; page sections in `src/components/site/` — edit data there, not inside JSX, so updates stay in one place.
+- Enquiry form inserts directly into the `enquiries` table (anon insert-only RLS, no reads); validation rules live in `src/lib/enquiry.ts` with tests.

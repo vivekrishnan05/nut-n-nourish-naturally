@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Leaf, Sprout, ShieldCheck, Users, HeartHandshake, Sparkles, Package, Truck, Globe2, Handshake, Store, Building2, Ship, Warehouse } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Leaf, Sprout, ShieldCheck, Users, HeartHandshake, Sparkles, Package, Truck, Globe2, Handshake, Store, Building2, Ship, Warehouse } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { btn, ExtLink } from "./Buttons";
-import { categories, images, pillars, waBusiness, waCashew } from "@/content/site";
+import { business, categories, images, pillars, waBusiness, waCashew } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 function Heading({ eyebrow, title, light, className }: { eyebrow: string; title: React.ReactNode; light?: boolean; className?: string }) {
@@ -21,15 +21,15 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:pb-24 lg:pt-16">
         <div className="relative z-10 lg:col-span-6 lg:pr-6">
           <p className="eyebrow anim-rise flex items-center gap-3 text-gold"><span className="h-px w-8 bg-gold" />Premium Wellness &amp; Superfoods</p>
-          <h1 className="anim-rise mt-6 text-[3.2rem] font-bold leading-[0.98] text-primary sm:text-7xl lg:text-[5.6rem]" style={{ animationDelay: "80ms" }}>
-            Nourish Better.<br /><span className="font-medium italic text-walnut">Live</span> Better.
+          <h1 className="anim-rise mt-6 text-[3.1rem] font-bold leading-[0.95] tracking-tight text-primary min-[400px]:text-[3.6rem] sm:text-7xl lg:text-[5.4rem] xl:text-[6rem]" style={{ animationDelay: "80ms" }}>
+            Nourish Better.<br /><span className="text-gold">Live Better.</span>
           </h1>
           <p className="anim-rise mt-7 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg" style={{ animationDelay: "160ms" }}>
             Discover a thoughtfully curated world of nuts, dry fruits, seeds and everyday nutrition—made to inspire better choices, one bite at a time.
           </p>
           <div className="anim-rise mt-9 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "240ms" }}>
             <Link to="/products" className={btn.primary}>Explore Our Collection <ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/about" className={btn.outline}>Discover Our Story</Link>
+            <a href="#our-story" className={btn.outline}>Discover Our Story</a>
           </div>
           <dl className="anim-rise mt-12 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-6" style={{ animationDelay: "320ms" }}>
             {[["7", "Curated categories"], ["Kollam", "Cashew heritage"], ["B2B", "Bulk enquiries"]].map(([a, b]) => (
@@ -39,8 +39,8 @@ export function Hero() {
         </div>
         <div className="relative lg:col-span-6">
           <div className="absolute -right-24 -top-10 hidden h-[115%] w-[70%] rounded-l-[200px] bg-primary lg:block" aria-hidden="true" />
-          <div className="anim-zoom relative mx-auto aspect-[5/6] w-full max-w-[560px] overflow-hidden rounded-t-[999px] rounded-b-md shadow-2xl">
-            <img src={images.hero} alt="Cashews, almonds, pistachios, walnuts and seeds in ceramic and wooden bowls on ivory linen" width={1280} height={1536} fetchPriority="high" className="h-full w-full object-cover" />
+          <div className="anim-zoom relative mx-auto aspect-[5/6] w-full max-w-[560px] overflow-hidden rounded-t-[999px] rounded-b-md shadow-2xl ring-1 ring-gold/30">
+            <img src={images.hero} alt="Cashews, almonds, pistachios, walnuts and seeds in ceramic and wooden bowls on ivory linen" width={1280} height={1536} fetchPriority="high" className="h-full w-full object-cover object-center transition-transform duration-[2s] hover:scale-105" />
           </div>
           <div className="anim-rise absolute -bottom-4 left-0 hidden max-w-[220px] rounded-md bg-card p-5 shadow-xl sm:block lg:-left-6" style={{ animationDelay: "500ms" }}>
             <p className="eyebrow text-gold">Our philosophy</p>
@@ -75,6 +75,42 @@ export function Intro() {
   );
 }
 
+
+/* ---------- OUR STORY (actual shop photo) ---------- */
+// Replace the photo by re-uploading src/assets/storefront.jpg.asset.json.
+export function StoreStory() {
+  return (
+    <section id="our-story" className="scroll-mt-24 bg-background py-20 lg:py-32">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        <Reveal className="relative lg:col-span-6">
+          <figure className="group relative overflow-hidden rounded-md shadow-2xl ring-1 ring-gold/30">
+            <img src={images.storefront} alt="The illuminated Nut-N-Nuts storefront in Thazhava, Kollam, with its glass entrance and product shelves inside" width={1085} height={1450} loading="lazy" className="aspect-[3/4] w-full object-cover object-top transition-transform duration-[1.6s] ease-out group-hover:scale-[1.03]" />
+            <figcaption className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-background/90 px-4 py-2 text-xs font-medium text-primary backdrop-blur"><MapPin className="h-3.5 w-3.5 text-gold" />Our store · Thazhava</figcaption>
+          </figure>
+          <div className="absolute -bottom-5 -right-5 -z-10 hidden h-2/3 w-2/3 rounded-md bg-primary lg:block" aria-hidden="true" />
+        </Reveal>
+        <Reveal className="lg:col-span-5 lg:col-start-8" delay={120}>
+          <Heading eyebrow="Our story" title={<>Rooted in Kollam.<br /><span className="text-gold">Inspired by Better Living.</span></>} />
+          <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            Nut-N-Nuts is built around the belief that small, everyday food choices can contribute to a healthier lifestyle. Based in Thazhava, Kollam, we bring together nuts, dry fruits, seeds and healthy snack choices to inspire better everyday nutrition.
+          </p>
+          <div className="mt-8 flex items-start gap-3 border-l-2 border-gold pl-4">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+            <div>
+              <p className="eyebrow text-gold">Rooted in Thazhava, Kollam</p>
+              <p className="mt-1 text-sm text-foreground">Ambalamukku, Thazhava, Kollam, Kerala.</p>
+            </div>
+          </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ExtLink href={business.maps} className={btn.primary}>Visit Our Store <ArrowUpRight className="h-4 w-4" /></ExtLink>
+            <Link to="/contact" hash="location" className={btn.outline}>Discover Our Location</Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- CATEGORIES ---------- */
 const layout = [
   "md:col-span-7 md:row-span-2 aspect-[4/5]",
@@ -97,16 +133,16 @@ export function Categories({ withHeading = true }: { withHeading?: boolean }) {
         )}
         <ul className="grid gap-4 md:auto-rows-[280px] lg:auto-rows-[300px] md:grid-cols-12 lg:gap-5">
           {categories.map((c, i) => (
-            <li key={c.title} className={cn("group relative overflow-hidden rounded-md bg-secondary md:aspect-auto", layout[i])}>
+            <li key={c.title} className={cn("group relative overflow-hidden rounded-md bg-secondary shadow-sm transition-shadow duration-500 hover:shadow-xl md:aspect-auto", layout[i])}>
               <img src={c.image} alt={c.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 lg:p-7">
                 <div>
                   <p className="eyebrow text-gold">{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="mt-2 font-display text-2xl font-semibold text-primary-foreground lg:text-3xl">{c.title}</h3>
-                  <p className="mt-1 max-w-xs text-sm text-primary-foreground/80">{c.desc}</p>
+                  <p className="mt-1 max-w-xs text-sm text-primary-foreground/80 transition-all duration-500 md:max-h-0 md:opacity-0 md:group-hover:max-h-20 md:group-hover:opacity-100 md:group-focus-within:max-h-20 md:group-focus-within:opacity-100">{c.desc}</p>
                 </div>
-                <Link to="/contact" search={{ type: c.title === "Cashews" ? "Cashew Enquiry" : "Retail Product Enquiry" }} aria-label={`Enquire about ${c.title}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground backdrop-blur transition-all group-hover:bg-gold group-hover:text-accent-foreground">
+                <Link to="/contact" search={{ type: c.title === "Cashews" ? "Cashew Enquiry" : "Product Enquiry" }} aria-label={`Enquire about ${c.title}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground backdrop-blur transition-all group-hover:bg-gold group-hover:text-accent-foreground">
                   <ArrowUpRight className="h-5 w-5" />
                 </Link>
               </div>

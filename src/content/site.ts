@@ -8,8 +8,9 @@ import seeds from "@/assets/seeds.jpg";
 import snacks from "@/assets/snacks.jpg";
 import packaging from "@/assets/packaging.jpg";
 import lifestyle from "@/assets/lifestyle.jpg";
+import storefront from "@/assets/storefront.jpg.asset.json";
 
-export const images = { hero, cashews, almonds, pistachios, dates, raisins, seeds, snacks, packaging, lifestyle };
+export const images = { hero, cashews, almonds, pistachios, dates, raisins, seeds, snacks, packaging, lifestyle, storefront: storefront.url };
 
 export const SITE_URL = "https://www.nutnnuts.in";
 
@@ -20,7 +21,11 @@ export const business = {
   phoneDisplay: "+91 81118 22316",
   phoneHref: "tel:+918111822316",
   email: "nutsnuts3@gmail.com",
+  // Verified Google Business Profile link for the shop (opens the real listing).
   maps: "https://share.google/mQ1Sdc3HtZGaX6jHI",
+  // Interactive embed resolves the same business listing by name + locality.
+  mapEmbed: "https://www.google.com/maps?q=Nut-N-Nuts%2C%20Ambalamukku%2C%20Thazhava%2C%20Kollam%2C%20Kerala&z=16&output=embed",
+  website: "www.nutnnuts.in",
   instagram: "https://www.instagram.com/p/DcwDUB7Tz9K/",
 };
 
@@ -64,10 +69,10 @@ export const pillars = [
 ];
 
 export const enquiryTypes = [
-  "Retail Product Enquiry",
-  "Wholesale / Bulk Order",
+  "Product Enquiry",
+  "Wholesale / Bulk",
   "Cashew Enquiry",
-  "Import / Export",
   "Business Partnership",
+  "Import / Export",
   "General Enquiry",
 ] as const;

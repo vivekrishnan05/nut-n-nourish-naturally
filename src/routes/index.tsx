@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Hero, Intro, Categories, CashewFeature, Philosophy, WhyUs, Purpose, Business, ImportExport, BrandExperience, ClosingCTA } from "@/components/site/Sections";
+import { Hero, StoreStory, Categories, CashewFeature, Philosophy, WhyUs, Purpose, Business, ImportExport, BrandExperience, ClosingCTA } from "@/components/site/Sections";
 import { ContactSection } from "@/components/site/ContactSection";
 import { seo } from "@/lib/seo";
 
@@ -12,8 +12,8 @@ function Index() {
   return (
     <>
       <Hero />
-      <Intro />
       <Categories />
+      <StoreStory />
       <CashewFeature />
       <Philosophy />
       <WhyUs />

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Phone, MessageCircle, Mail, MapPin, Instagram, CheckCircle2, Loader2 } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, Instagram, CheckCircle2, Loader2, Navigation } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { business, enquiryTypes, waBusiness, waGeneral } from "@/content/site";
 import { enquirySchema } from "@/lib/enquiry";
@@ -41,36 +41,47 @@ export function ContactSection({ defaultType }: { defaultType?: string | undefin
     { icon: Phone, label: "Call", value: business.phoneDisplay, href: business.phoneHref },
     { icon: MessageCircle, label: "WhatsApp", value: business.phoneDisplay, href: waGeneral, ext: true },
     { icon: Mail, label: "Email", value: business.email, href: `mailto:${business.email}` },
-    { icon: MapPin, label: "Visit", value: business.address, href: business.maps, ext: true },
+    { icon: MapPin, label: "Visit the store", value: business.address, href: business.maps, ext: true },
     { icon: Instagram, label: "Instagram", value: "Follow Nut-N-Nuts", href: business.instagram, ext: true },
   ];
 
   return (
-    <section id="contact" className="py-20 lg:py-28">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-12 lg:px-8">
-        <Reveal className="lg:col-span-5">
-          <p className="eyebrow flex items-center gap-3 text-gold"><span className="h-px w-8 bg-gold" />Contact</p>
+    <section id="contact" className="scroll-mt-24 py-20 lg:py-28">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <Reveal className="max-w-2xl">
+          <p className="eyebrow flex items-center gap-3 text-gold"><span className="h-px w-8 bg-gold" />Contact &amp; visit</p>
           <h2 className="mt-5 text-4xl font-semibold leading-tight text-primary sm:text-5xl">We'd love to hear from you.</h2>
-          <p className="mt-5 max-w-md text-muted-foreground">For availability, pricing, bulk orders or partnerships — reach us directly or send an enquiry.</p>
-          <ul className="mt-10 divide-y divide-border border-y border-border">
-            {contacts.map(({ icon: Icon, label, value, href, ext }) => {
-              const inner = (
-                <>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="h-4 w-4" /></span>
-                  <span className="min-w-0"><span className="eyebrow block text-muted-foreground">{label}</span><span className="mt-1 block break-words font-medium text-foreground">{value}</span></span>
-                </>
-              );
-              return (
-                <li key={label}>
-                  {ext ? <ExtLink href={href} className="group flex items-center gap-4 py-4">{inner}</ExtLink> : <a href={href} className="group flex items-center gap-4 py-4">{inner}</a>}
-                </li>
-              );
-            })}
-          </ul>
-          <ExtLink href={waBusiness} className={cn(btn.outline, "mt-8 w-full sm:w-auto")}><MessageCircle className="h-4 w-4" />WhatsApp for bulk & business</ExtLink>
+          <p className="mt-5 max-w-md text-muted-foreground">For availability, pricing, bulk orders or partnerships — reach us directly, visit the store, or send an enquiry.</p>
         </Reveal>
+        <div id="location" className="mt-12 grid scroll-mt-24 overflow-hidden rounded-md border border-border bg-card lg:grid-cols-12">
+          <Reveal className="p-6 sm:p-8 lg:col-span-5 lg:p-10">
+            <ul className="divide-y divide-border">
+              {contacts.map(({ icon: Icon, label, value, href, ext }) => {
+                const inner = (
+                  <>
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="h-4 w-4" /></span>
+                    <span className="min-w-0"><span className="eyebrow block text-muted-foreground">{label}</span><span className="mt-1 block break-words font-medium text-foreground">{value}</span></span>
+                  </>
+                );
+                return (
+                  <li key={label}>
+                    {ext ? <ExtLink href={href} className="group flex items-center gap-4 py-4">{inner}</ExtLink> : <a href={href} className="group flex items-center gap-4 py-4">{inner}</a>}
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <ExtLink href={business.maps} className={btn.primary}><Navigation className="h-4 w-4" />Get Directions</ExtLink>
+              <ExtLink href={waBusiness} className={btn.outline}><MessageCircle className="h-4 w-4" />Bulk &amp; business</ExtLink>
+            </div>
+          </Reveal>
+          <div className="relative min-h-[320px] border-t border-border sm:min-h-[380px] lg:col-span-7 lg:min-h-full lg:border-l lg:border-t-0">
+            <iframe title="Interactive Google Map showing the Nut-N-Nuts store in Ambalamukku, Thazhava, Kollam" src={business.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="absolute inset-0 h-full w-full border-0" />
+          </div>
+        </div>
 
-        <Reveal className="lg:col-span-7" delay={120}>
+        <div className="mt-12">
+        <Reveal delay={120}>
           <div className="rounded-md border border-border bg-ivory p-6 sm:p-10">
             {status === "done" ? (
               <div className="flex flex-col items-center py-16 text-center" role="status">
@@ -102,6 +113,7 @@ export function ContactSection({ defaultType }: { defaultType?: string | undefin
             )}
           </div>
         </Reveal>
+        </div>
       </div>
     </section>
   );
